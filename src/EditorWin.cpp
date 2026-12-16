@@ -89,7 +89,7 @@ struct Editor{
  void grooves(){
   box(18,111,1244,610,panel,edge,9);text(33,123,540,34,"Groove editor",ink,heading);text(700,123,541,34,"Click steps to edit  /  16 steps per bar",dim,caption,DT_RIGHT);
   ctl(Groove,33,165,292,67);ctl(Tempo,333,165,220,67);ctl(Swing,561,165,220,67);ctl(Human,789,165,220,67);button(1017,165,226,67,get(Play)>.5f?"Stop preview":"Play preview",Play,get(Play)>.5f);
-  int live=plugin.engine.step.load();for(int i=0;i<16;i++){int x=169+i*66;bool on=i==live;text(x,241,61,23,i%4==0?std::to_string(i/4+1).c_str():std::to_string(i+1).c_str(),on?gold:dim,caption,DT_CENTER);}
+  int live=plugin.engine.step.load();const char* subdivisions[]={"","e","&","a"};for(int i=0;i<16;i++){int x=169+i*66;bool on=i==live;std::string label=i%4==0?std::to_string(i/4+1):subdivisions[i%4];text(x,241,61,23,label.c_str(),on?gold:dim,caption,DT_CENTER);}
   for(int k=0;k<Pieces;k++){int y=270+k*43;uint16_t row=plugin.engine.patternRow(k);text(33,y,130,36,pieceNames[k],ink,normal);for(int s=0;s<16;s++){int x=169+s*66;bool on=(row&(1u<<s))!=0;box(x,y,61,34,on?(s==live?gold:RGB(128,90,44)):(s%4==0?RGB(41,48,51):dark),s==live?gold:edge,5);if(on)rect(x+7,y+25,47,3,s==live?dark:gold);add(x,y,61,34,StepBase+k*16+s);}}
   text(34,674,1210,26,"Internal preview uses the chosen tempo; edited steps are saved in your DAW project.",dim,caption);
  }
