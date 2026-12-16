@@ -1,0 +1,9 @@
+/build/
+/demo/
+*.dll
+*.so
+*.obj
+*.pdb
+HostSmoke
+RenderDemo
+core*

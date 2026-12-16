@@ -1,0 +1,45 @@
+name: Capture native editor screenshots
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'src/**'
+      - 'assets/*.jpg'
+      - 'tests/EditorCapture.cpp'
+      - 'tests/WaveIO.h'
+      - 'CMakeLists.txt'
+      - '.github/workflows/screenshots.yml'
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: ajavdrummer-screenshots
+  cancel-in-progress: true
+jobs:
+  capture:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: cmake -S . -B build -A x64
+      - run: cmake --build build --config Release --target AjavDrummer EditorCapture
+      - name: Capture real editor and exercise WAV drag/drop
+        run: |
+          & .\build\Release\EditorCapture.exe .\build\Release\AjavDrummer.dll .\docs\screenshots
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          if (@(Get-ChildItem docs/screenshots/*.png).Count -ne 6) { throw "Expected six editor screenshots" }
+      - uses: actions/upload-artifact@v4
+        with:
+          name: AjavDrummer-Editor-Screenshots
+          path: docs/screenshots/*.png
+          if-no-files-found: error
+      - name: Publish six screenshots
+        if: github.ref == 'refs/heads/main'
+        shell: bash
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add docs/screenshots/*.png
+          if ! git diff --cached --quiet; then
+            git commit -m "Capture six native AjavDrummer editor views"
+            git push origin HEAD:main
+          fi

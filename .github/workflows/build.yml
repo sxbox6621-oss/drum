@@ -1,0 +1,44 @@
+name: Build AjavDrummer
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  build:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - os: windows-latest
+            label: Windows-x64
+            binary: build/Release/AjavDrummer.dll
+            configure: cmake -S . -B build -A x64
+          - os: ubuntu-latest
+            label: Linux-x64
+            binary: build/AjavDrummer.so
+            configure: cmake -S . -B build -DCMAKE_BUILD_TYPE=Release
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Configure
+        run: ${{ matrix.configure }}
+      - name: Build
+        run: cmake --build build --config Release
+      - name: Test
+        run: ctest --test-dir build -C Release --output-on-failure
+      - uses: actions/upload-artifact@v4
+        with:
+          name: AjavDrummer-${{ matrix.label }}
+          path: ${{ matrix.binary }}
+          if-no-files-found: error
+      - name: Render original drum audio examples
+        if: runner.os == 'Linux'
+        run: ./build/RenderDemo demo
+      - uses: actions/upload-artifact@v4
+        if: runner.os == 'Linux'
+        with:
+          name: AjavDrummer-Audio-Demos
+          path: demo/*.wav
+          if-no-files-found: error

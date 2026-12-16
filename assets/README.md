@@ -1,0 +1,5 @@
+# Original kit artwork
+
+The three studio kit images were created using the built-in image-generation tool, with original arrangements and no commercial logos. They depict burgundy maple, charcoal birch and cream pearl vintage-inspired acoustic kits, in separate professional-looking studio rooms. A second generation/edit pass corrected the kick drum pedal so the front-facing resonant head is clear. JPEGs are resized to 1350 × 900 and embedded in the Windows DLL. These are generated photographic-style illustrations, not photographs or licensed artwork of named physical products.
+
+Prompt set: authentic full five-piece acoustic kit with kick, two rack toms, floor tom, snare, hi-hat, left crash, ride and right crash; realistic heads, shell hardware, bronze cymbals, chrome stands, fully visible kit in studio lighting; burgundy maple, charcoal birch and cream marine pearl visual variants. No text, trademarks, people or interface graphics. Edit: remove erroneous front-facing kick pedal/beater, preserve scene, replace with continuous rug and intact front resonant head.

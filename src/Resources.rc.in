@@ -1,0 +1,3 @@
+101 RCDATA "@CMAKE_CURRENT_SOURCE_DIR@/assets/maple.jpg"
+102 RCDATA "@CMAKE_CURRENT_SOURCE_DIR@/assets/birch.jpg"
+103 RCDATA "@CMAKE_CURRENT_SOURCE_DIR@/assets/vintage.jpg"
